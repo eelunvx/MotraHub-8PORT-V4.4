@@ -2,6 +2,21 @@
 
 All notable changes to MotraHub-8PORT are documented here.
 
+## [v4.4.0-cleanup.2] — 2026-12-31 — U1 local fanout via lattice cleanup (place24, branch cleanup/v4.4-u1-fanout)
+
+### Changed
+- Stage-1 local cleanup of U1 (LQFP-100) left/lower-left signal fanout: **16** ordinary signal vias moved onto a consistent **0.5 mm lattice** (matching 0.5 mm pin pitch), each with local 45°/horizontal/vertical re-entry on the original layer and width.
+- Region ordinary signal via alignment improved from **0/30 to 16/30**; 11 vias remain in place because nearby pads/tracks/decoupling vias block the nearest lattice target or a legal 45° entrance.
+- No via type/diameter change (still 643 vias total, 0.6/0.3 mm); tracks 2427 → 2452; non-45° segments unchanged at 313 (new segments are all 45°/H/V).
+
+### Preserved
+- GND/3V3 and decoupling loops, OSC, USB, all RS-422 protected pairs, 20V_BUS and STATUS_LED untouched; USB_DP/USB_DM remain 62.362 mm (0.000 mm skew); all protected/key net lengths equal place23 exactly.
+- Board outline 160×130 mm, JLC04161H-3313 4-layer stackup, 236 footprints / 1070 pads unchanged.
+
+### Verified
+- KiCad DRC: **0 violations / 0 unconnected**; ERC: **0 violations**; netlist parity **898/898 nodes, 261/261 nets, 0 differences**.
+- PCB SHA-256 `af1af988662ccca603f550d072599e892be391969d17c2faa6e7d1377ef28514`; re-exported Gerbers/drill to `manufacturing/V44_place24/`; release package `output/MotraHub-8PORT-V4.4_place24_release.zip`.
+
 ## [v4.4.0-cleanup.1] — 2026-12-30 — Routing 45-degree cleanup (place23, branch cleanup/v4.4-routing)
 
 ### Changed
