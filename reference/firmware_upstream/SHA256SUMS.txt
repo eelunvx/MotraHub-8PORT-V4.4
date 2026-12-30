@@ -1,0 +1,7 @@
+4801f3717d5d24d50c52b09238764b1fd335aea27a1c58e52e7762a7128dbe8f  ./controller/Makefile
+c5dd6380244cefc921c12b466f8bc6655b502d8cc32129fad4fa806dea10b3d3  ./controller/README.md
+03bae5e08018d0e2e3b61ed97ca957ae1bd82424a93588462c5c4ec49ef4bd5e  ./controller/source/config.c
+35c2f634af38393031afe981b571f281e896a02e1577f196ddc519af5762faad  ./controller/source/main.c
+abcbfbd05158b6564c2308b697aa37f8e869e8d492e0e904a92dccd8c6018eb5  ./controller/source/power_control.c
+85ee98c91fc022f7a74bf05a2dc6a335bf1c8b6f349da0b29982afbc6d8e4397  ./controller/source/uart_driver.c
+5973b88b68163854fae52316514cf767c018f957023c084bae18778d88adeb78  ./controller/source/usb_driver.c

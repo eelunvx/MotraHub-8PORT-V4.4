@@ -1,0 +1,10 @@
+import pcbnew
+b=pcbnew.LoadBoard('/work/audit/V44_place02.kicad_pcb')
+def V(x,y): return pcbnew.VECTOR2I(pcbnew.FromMM(x),pcbnew.FromMM(y))
+z=pcbnew.ZONE(b); z.SetLayer(pcbnew.In1_Cu); z.SetNet(b.FindNet('GND'))
+o=z.Outline(); idx=o.NewOutline()
+for x,y in [(0.5,0.5),(159.5,0.5),(159.5,129.5),(0.5,129.5)]: o.Append(V(x,y),idx)
+b.Add(z)
+f=pcbnew.ZONE_FILLER(b); f.Fill(b.Zones())
+b.Save('/work/audit/V44_place02_filled.kicad_pcb')
+print('zone filled', z.GetFilledArea()/1e12,'mm2')

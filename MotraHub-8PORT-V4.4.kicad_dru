@@ -1,0 +1,4 @@
+(version 1)
+(rule "no_via_in_pad_or_too_close"
+  (constraint hole_clearance 0.20)
+  (condition "A.Type == 'Pad' && B.Type == 'Via' && A.Net == B.Net"))

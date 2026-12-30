@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "CTRL")(type "KiCad")(uri "${KIPRJMOD}/lib/CTRL.kicad_sym")(options "")(descr "MotraHub V4.0 schematic symbols"))
+)

@@ -1,0 +1,48 @@
+# KiCad backup/autosave/generated files
+*-backups/
+_autosave-*
+*.lck
+fp-info-cache
+*.kicad_prl.bak
+*.bak
+*.tmp
+*.swp
+.history/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Temporary / pre-baseline iteration artifacts (not part of the GitHub first baseline)
+manufacturing/V44_place08/
+manufacturing/V44_place09/
+manufacturing/V44_place10/
+manufacturing/V44_place11/
+manufacturing/V44_place12/
+manufacturing/V44_place13/
+manufacturing/V44_place14/
+manufacturing/V44_place15/
+manufacturing/V44_place16/
+manufacturing/V44_place17/
+manufacturing/V44_place18/
+manufacturing/V44_place20/
+manufacturing/V44_place21/
+manufacturing/MotraHub-8PORT-V4.4_place08_manufacturing.zip
+output/MotraHub-8PORT-V4.4_place21_release.zip
+audit/tmp_*
+audit/_place21_before_usb.kicad_pcb
+audit/_place21_full_before_usb.json
+audit/_lib_j2_before_place22.kicad_mod
+audit/V44_place20_*
+audit/V44_place21_*
+audit/_v20_sch.net.xml
+audit/_v21_sch.net.xml
+
+# unused test render
+audit/V44_place22_3d_left_j2.png

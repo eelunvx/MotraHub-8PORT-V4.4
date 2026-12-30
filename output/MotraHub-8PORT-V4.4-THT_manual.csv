@@ -1,0 +1,13 @@
+﻿Item,Quantity,References,Value,Footprint,Description,MPN,LCSC,DNP,Assembly,Notes
+23,1,J2,USB-C DEVICE DATA ONLY,CTRL-8PORT:USB_C_Receptacle_HRO_TYPE-C-31-M-12,"USB-C DEVICE DATA ONLY (HRO TYPE-C-31-M-12, 16P SMD + 4PTH shield)",TYPE-C-31-M-12,C165948,No,THT/手工焊,USB-C DEVICE DATA ONLY；M-12/16P 数据口；16 SMD 信号脚+4 PTH 屏蔽脚；手工焊或选择性焊接；不进 SMT CPL/钢网
+24,1,J3,XT30 2P,CTRL-8PORT:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal,Amass XT30 PCB-mount male power connector,XT30PW-M30.G.Y,C431092,No,THT/手工焊,"place21 继承 place19（place19 修正，place21 丝印调整不涉 J3）；pin1=GND(−), pin2=EXT_CONN_VBUS(+20V)；XT30PW-M 标准极性；板边开口朝右"
+25,1,J4,SYNC 1x04,CTRL-8PORT:PinHeader_1x04_P2.54mm_Vertical,2.54mm 1x4 vertical pin header,PZ254V-11-04P,C2691448,No,THT/手工焊,
+26,1,J5,RJ45 shielded P0,CTRL-8PORT:RJ45_Amphenol_RJHSE5380,"Amphenol RJHSE5380 shielded 8P8C RJ45, right-angle, no LED",RJHSE5380,C464586,No,THT/手工焊,非 PoE！20V 非标供电口；勿接标准交换机
+27,1,J6,RJ45 shielded P1,CTRL-8PORT:RJ45_Amphenol_RJHSE5380,"Amphenol RJHSE5380 shielded 8P8C RJ45, right-angle, no LED",RJHSE5380,C464586,No,THT/手工焊,非 PoE！20V 非标供电口；勿接标准交换机
+28,1,J7,RJ45 shielded P2,CTRL-8PORT:RJ45_Amphenol_RJHSE5380,"Amphenol RJHSE5380 shielded 8P8C RJ45, right-angle, no LED",RJHSE5380,C464586,No,THT/手工焊,非 PoE！20V 非标供电口；勿接标准交换机
+29,1,J8,RJ45 shielded P3,CTRL-8PORT:RJ45_Amphenol_RJHSE5380,"Amphenol RJHSE5380 shielded 8P8C RJ45, right-angle, no LED",RJHSE5380,C464586,No,THT/手工焊,非 PoE！20V 非标供电口；勿接标准交换机
+30,1,J9,RJ45 shielded P4,CTRL-8PORT:RJ45_Amphenol_RJHSE5380,"Amphenol RJHSE5380 shielded 8P8C RJ45, right-angle, no LED",RJHSE5380,C464586,No,THT/手工焊,非 PoE！20V 非标供电口；勿接标准交换机
+31,1,J10,RJ45 shielded P5,CTRL-8PORT:RJ45_Amphenol_RJHSE5380,"Amphenol RJHSE5380 shielded 8P8C RJ45, right-angle, no LED",RJHSE5380,C464586,No,THT/手工焊,非 PoE！20V 非标供电口；勿接标准交换机
+32,1,J11,RJ45 shielded P6,CTRL-8PORT:RJ45_Amphenol_RJHSE5380,"Amphenol RJHSE5380 shielded 8P8C RJ45, right-angle, no LED",RJHSE5380,C464586,No,THT/手工焊,非 PoE！20V 非标供电口；勿接标准交换机
+33,1,J12,RJ45 shielded P7,CTRL-8PORT:RJ45_Amphenol_RJHSE5380,"Amphenol RJHSE5380 shielded 8P8C RJ45, right-angle, no LED",RJHSE5380,C464586,No,THT/手工焊,非 PoE！20V 非标供电口；勿接标准交换机
+34,1,J13,SWD 1x04,CTRL-8PORT:PinHeader_1x04_P2.54mm_Vertical,2.54mm 1x4 vertical pin header,PZ254V-11-04P,C2691448,No,THT/手工焊,
