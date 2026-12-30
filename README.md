@@ -1,12 +1,21 @@
-# MotraHub-8PORT V4.4（place24 U1 扇出试改分支 / cleanup-v4.4-u1-fanout）
+# MotraHub-8PORT V4.4（place25 U1 扇出试改第 2 阶段分支 / cleanup-v4.4-u1-fanout-s2）
 
 日期：2026-12-31  
-状态：**可打样工程包（非首板实测放行）**；place08–place21 为历史迭代，place22（`main` / `v4.4.0`）为当前主线基线，place23 为待验收布线整理分支。  
+状态：**可打样工程包（非首板实测放行）**；place08–place21 为历史迭代，place22（`main` / `v4.4.0`）为当前主线基线，place23/place24 为待验收分支。  
 唯一固件标准：`https://github.com/AsterTrack/AsterTrack`（当前可复现 `main` `8c19ffd`；不改源码）。  
 产品边界（方案 A）：REV_1_0+ 相机、UART SOF 同步、J3 XT30 20 V 单电源、8 口 20 V 直出、无逐口 5 V 预检、无 USB-C PD 供电。
 
 
-## 最新（place24 / 分支 cleanup/v4.4-u1-fanout，试改第 1 阶段）
+## 最新（place25 / 分支 cleanup/v4.4-u1-fanout-s2，试改第 2 阶段）
+
+- 在 place24 stage-1 基础上扩展 U1 **底部/右侧/顶端/内部**普通信号扇出：新增 **11 个**过孔吸附到 **0.5 mm 栅格**，入射短走线按 45°/水平/垂直重接；U1 周边受检普通信号过孔对齐数 **16/50 → 27/50**（place23 基线 1/50）。
+- 锁定项不动：GND/3V3 及其去耦局部回路、OSC、USB、RS-422 差分对、20V_BUS、`STATUS_LED`；关键网络长度逐网与 place24 完全一致（USB_DP=USB_DM=62.362 mm，差 0.000 mm）。
+- 静态复验：**DRC 0/0**、**ERC 0**、**网表 parity 898/898 节点、261/261 网络、0 差异**；236 footprints / 1070 pads / 2465 tracks / 643 vias / 4 zones；非 45° 段 313→313 不变。
+- PCB SHA-256：`95d358fcb830de6cfb44b5e9600b2505defc609a70f07953be84ec90992e57c2`；报告见 `docs/V4.4-place25-U1扇出过孔局部整理报告-第2阶段.md`；对比图 `audit/place25_u1_before_after.png`。
+- 制造输出：`manufacturing/V44_place25/` 重新生成 Gerbers/钻孔；发布包 `output/MotraHub-8PORT-V4.4_place25_release.zip`；证据 `audit/V44_place25_*`。
+- 本分支尚未合并到 `main`；剩余 23 个普通信号过孔需局部拆线重排，列为可选深改阶段。下节 place24 为第 1 阶段记录。
+
+## 上一轮（place24 / 分支 cleanup/v4.4-u1-fanout，试改第 1 阶段）
 
 - 在 place23 基础上只整理 **U1 左侧/左下普通信号扇出过孔**：16 个过孔吸附到与 LQFP-100 引脚间距一致的 **0.5 mm 栅格**，入射短走线按 45°/水平/垂直重接；该区域普通信号过孔栅格对齐数 **0/30 → 16/30**。
 - 锁定项不动：GND/3V3 及其去耦局部回路、OSC、USB、RS-422 差分对、20V_BUS、`STATUS_LED`；关键网络长度逐网与 place23 完全一致（USB_DP=USB_DM=62.362 mm，差 0.000 mm）。

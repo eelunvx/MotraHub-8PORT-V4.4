@@ -1,11 +1,16 @@
-# MotraHub-8PORT V4.4（place24）制造说明
+# MotraHub-8PORT V4.4（place25）制造说明
 
 日期：2026-12-31  
-版本冻结：place24（cleanup/v4.4-u1-fanout，试改第 1 阶段）；PCB SHA-256 `af1af988662ccca603f550d072599e892be391969d17c2faa6e7d1377ef28514`；根原理图 SHA-256 `c92e03349ffca87d1f42b60a8d19493a3ca4bd228467a752e4a8b6ffcef973b7`；`MCU_CH32V307.kicad_sch` SHA-256 `b0564988287a2f5896dbe424f6570571e91e2ed6601407d0495c9fb28dfcb6cc`；`PWR_INPUT_PD_MUX.kicad_sch` SHA-256 `f1f3f51f0d3505f6a1f94a83aeb2de5c6efb42b1bddfaa6f93f5b74043237a60`。  
-**作废声明**：place08 ZIP（UART 网名错位）已作废；place09–place20 为历史迭代；place21/place22 为历史基线；place23 为待验收布线整理分支包；place24 为 U1 扇出局部试改分支包；旧 V4.2 制造包不得用于本板。
+版本冻结：place25（cleanup/v4.4-u1-fanout-s2，试改第 2 阶段）；PCB SHA-256 `95d358fcb830de6cfb44b5e9600b2505defc609a70f07953be84ec90992e57c2`；根原理图 SHA-256 `c92e03349ffca87d1f42b60a8d19493a3ca4bd228467a752e4a8b6ffcef973b7`；`MCU_CH32V307.kicad_sch` SHA-256 `b0564988287a2f5896dbe424f6570571e91e2ed6601407d0495c9fb28dfcb6cc`；`PWR_INPUT_PD_MUX.kicad_sch` SHA-256 `f1f3f51f0d3505f6a1f94a83aeb2de5c6efb42b1bddfaa6f93f5b74043237a60`。  
+**作废声明**：place08 ZIP（UART 网名错位）已作废；place09–place20 为历史迭代；place21/place22 为历史基线；place23/place24 为待验收分支包；place25 为 U1 扇出局部试改第 2 阶段分支包；旧 V4.2 制造包不得用于本板。
 
 
-- **place24（本轮）：U1 左侧/左下普通信号过孔栅格整理（试改第 1 阶段）**
+- **place25（本轮）：U1 底部/右侧/顶端/内部普通信号过孔栅格整理（试改第 2 阶段）**
+  - 在 place24 stage-1 基础上新增 11 个普通信号过孔吸附到 0.5 mm 栅格，入射短走线按 45°/水平/垂直重接；U1 周边受检普通信号过孔对齐数 16/50 → 27/50（place23 基线 1/50）；剩余 23 个因邻域拥挤保留原位。
+  - 锁定网络不变：GND/3V3 及去耦局部回路、OSC、USB、RS-422 差分对、20V_BUS、STATUS_LED；关键网络长度逐网与 place24 一致（USB_DP=USB_DM=62.362 mm，差 0.000 mm）。
+  - 复验：DRC 0/0、ERC 0、parity 898/898 节点/261 网络/0差异；236 footprints/1070 pads/2465 tracks/643 vias/4 zones；非 45° 段 313→313 不变。
+  - 本版 Gerber/钻孔已由 place25 板重新导出到 `manufacturing/V44_place25/`；BOM/CPL/装配图/原理图 PDF/测试点表因封装/原理图未变沿用 place24。
+- **place24（上轮）：U1 左侧/左下普通信号过孔栅格整理（试改第 1 阶段）**
   - 将 U1 左侧/左下 16 个普通信号过孔吸附到 0.5 mm 统一栅格，入射短走线按 45°/水平/垂直重接；该区域普通信号过孔栅格对齐数 0/30 → 16/30；剩余 11 个因邻域被焊盘/走线/去耦过孔阻挡保留原位。
   - 锁定网络不变：GND/3V3 及去耦局部回路、OSC、USB、RS-422 差分对、20V_BUS、STATUS_LED；关键网络长度逐网与 place23 一致（USB_DP=USB_DM=62.362 mm，差 0.000 mm）。
   - 复验：DRC 0/0、ERC 0、parity 898/898 节点/261 网络/0差异；236 footprints/1070 pads/2452 tracks/643 vias/4 zones；非 45° 段 313→313 不变。
