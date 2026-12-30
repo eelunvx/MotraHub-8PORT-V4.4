@@ -2,6 +2,21 @@
 
 All notable changes to MotraHub-8PORT are documented here.
 
+## [v4.4.0-cleanup.1] — 2026-12-30 — Routing 45-degree cleanup (place23, branch cleanup/v4.4-routing)
+
+### Changed
+- Regularized **423** non-45° signal track segments to 45°/horizontal/vertical on a copy of the place22 baseline; total non-45° segments dropped from **758 to 335** (remaining is mostly intentionally protected nets plus 13 locally constrained segments).
+- Local fixes needed to keep DRC clean: rerouted `STATUS_LED` around C9/C109/U1 pads; set U2.6 GND pad to solid zone connection; added one GND stitching via at `(65.1,64.1)` to reconnect the Y1.4 GND pour island cut by the new track splits.
+
+### Preserved
+- No schematic/footprint/net changes; USB_DP/USB_DM remain 62.362 mm (0.000 mm skew); protected power/RS-422/GND/3V3 net lengths match place22.
+- 4-layer JLC04161H-3313 stackup, 160×130 mm outline, 236 footprints / 1070 pads unchanged.
+
+### Verified
+- KiCad DRC: **0 violations / 0 unconnected**; ERC: **0 violations**; netlist parity **898/898 nodes, 261/261 nets, 0 differences**.
+- Board statistics: 2427 tracks / 643 vias / 4 zones; PCB SHA-256 `4eaffa9807505d14802abe131e2dbe3432f97675c8a786700c475acaa4865cef`.
+- Re-exported Gerbers and drill files to `manufacturing/V44_place23/`; release package `output/MotraHub-8PORT-V4.4_place23_release.zip`.
+
 ## [v4.4.0] — 2026-12-30 — First GitHub baseline (place22)
 
 ### Fixed

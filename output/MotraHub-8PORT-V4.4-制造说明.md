@@ -1,8 +1,16 @@
-# MotraHub-8PORT V4.4（place21）制造说明
+# MotraHub-8PORT V4.4（place23）制造说明
 
 日期：2026-12-29  
-版本冻结：place21；PCB SHA-256 `592eca9af4a7bb7967b5ca1f54eafbded879a524f52f7f9ec41a8ac8124910a8`；根原理图 SHA-256 `c92e03349ffca87d1f42b60a8d19493a3ca4bd228467a752e4a8b6ffcef973b7`；`MCU_CH32V307.kicad_sch` SHA-256 `b0564988287a2f5896dbe424f6570571e91e2ed6601407d0495c9fb28dfcb6cc`；`PWR_INPUT_PD_MUX.kicad_sch` SHA-256 `f1f3f51f0d3505f6a1f94a83aeb2de5c6efb42b1bddfaa6f93f5b74043237a60`。  
-**作废声明**：place08 ZIP（UART 网名错位）已作废；place09–place20 为历史迭代；place21 为当前发布包；旧 V4.2 制造包不得用于本板。
+版本冻结：place23（cleanup/v4.4-routing）；PCB SHA-256 `4eaffa9807505d14802abe131e2dbe3432f97675c8a786700c475acaa4865cef`；根原理图 SHA-256 `c92e03349ffca87d1f42b60a8d19493a3ca4bd228467a752e4a8b6ffcef973b7`；`MCU_CH32V307.kicad_sch` SHA-256 `b0564988287a2f5896dbe424f6570571e91e2ed6601407d0495c9fb28dfcb6cc`；`PWR_INPUT_PD_MUX.kicad_sch` SHA-256 `f1f3f51f0d3505f6a1f94a83aeb2de5c6efb42b1bddfaa6f93f5b74043237a60`。  
+**作废声明**：place08 ZIP（UART 网名错位）已作废；place09–place20 为历史迭代；place21/place22 为历史基线；place23 为当前布线整理分支包；旧 V4.2 制造包不得用于本板。
+
+
+- **place23（本轮）：布线 45° 整理**
+  - 基于 place22 基线对 423 段非 45° 信号走线做 45°/水平/垂直规整；全板非 45° 段 758→335（保护网络保持原几何）。
+  - 关键网络不变：USB_DP/USB_DM=62.362 mm（差 0.000 mm）；20V_BUS/RS-422/3V3/GND 等长度与 place22 一致。
+  - 局部修补：`STATUS_LED` 绕开 C9/C109/U1；`U2.6` GND 焊盘实心铺铜连接；Y1 附近 `(65.1,64.1)` 增加 1 个 GND 缝合过孔消除铺铜孤岛。
+  - 复验：DRC 0/0、ERC 0、parity 898/898 节点/261 网络/0差异；236 footprints/1070 pads/2427 tracks/643 vias/4 zones。
+  - 本版 Gerber/钻孔已由 place23 板重新导出到 `manufacturing/V44_place23/`；BOM/CPL/装配图因封装/原理图未变沿用 place22。
 
 ## 1. 叠层与板厂要求
 

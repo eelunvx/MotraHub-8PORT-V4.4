@@ -1,9 +1,19 @@
-# MotraHub-8PORT V4.4（place22）打样前完善发布包
+# MotraHub-8PORT V4.4（place23 布线整理分支 / cleanup-v4.4-routing）
 
 日期：2026-12-30  
 状态：**可打样工程包（非首板实测放行）**；place08–place21 为历史迭代，place22 为当前基线。  
 唯一固件标准：`https://github.com/AsterTrack/AsterTrack`（当前可复现 `main` `8c19ffd`；不改源码）。  
 产品边界（方案 A）：REV_1_0+ 相机、UART SOF 同步、J3 XT30 20 V 单电源、8 口 20 V 直出、无逐口 5 V 预检、无 USB-C PD 供电。
+
+
+## 最新（place23 / 分支 cleanup/v4.4-routing）
+
+- 基于 place22 基线（`main` / tag `v4.4.0`）做**分区整理 + 必要局部修补**：423 段非 45° 信号走线规整为 45°/水平/垂直，全板非 45° 段由 758 降到 335（含保护网络原有斜线 + 13 段受限保留）。
+- 关键网络保持不变：USB_DP/USB_DM=62.362 mm（差 0.000 mm）；RS-422、20V_BUS、3V3/GND 等长度逐网与 place22 一致；仅新增 1 个 GND 缝合过孔（Y1 附近 `(65.1,64.1)`）并修正 `STATUS_LED`/`U2.6` 局部连接。
+- 静态复验：**DRC 0/0**、**ERC 0**、**网表 parity 898/898 节点、261/261 网络、0 差异**；236 footprints / 1070 pads / 2427 tracks / 643 vias / 4 zones。
+- PCB SHA-256：`4eaffa9807505d14802abe131e2dbe3432f97675c8a786700c475acaa4865cef`；报告见 `docs/V4.4-place23-布线45度整理报告.md`。
+- 制造输出：`manufacturing/V44_place23/` 重新生成 Gerbers/钻孔；发布包 `output/MotraHub-8PORT-V4.4_place23_release.zip`；证据 `audit/V44_place23_*`。
+- 本分支尚未合并到 `main`；是否合并/打 tag 待确认。下节 place22 为 `main` 首版基线记录。
 
 ## 本轮（place22）改动与结果
 
@@ -42,8 +52,9 @@
 
 | 路径 | 内容 |
 |---|---|
-| `MotraHub-8PORT-V4.4.kicad_pcb/.kicad_sch`、5 子图、`lib/` | V4.4 place22 根工程 |
-| `docs/V4.4-place22-J2 USB-C方向与USB布线修正报告.md` | 本轮 J2 USB-C 方向修正、局部重布、等长与布线策略复盘 |
+| `MotraHub-8PORT-V4.4.kicad_pcb/.kicad_sch`、5 子图、`lib/` | V4.4 place23 根工程（cleanup 分支） |
+| `docs/V4.4-place23-布线45度整理报告.md` | 本轮 45° 整理、局部修补、关键网络保持与验证证据 |
+| `docs/V4.4-place22-J2 USB-C方向与USB布线修正报告.md` | place22 基线 J2 USB-C 方向修正、局部重布、等长与布线策略复盘 |
 | `docs/V4.4-place21-P4-P7丝印对齐报告.md` | 上轮 P4–P7 丝印左移 7.12 mm 与完整验证证据 |
 | `docs/V4.4-place20-悬空三角走线清理报告.md` | place20 的 23 处/69 条冗余走线清理、重灌铜与验证证据 |
 | `docs/V4.4-place19-J3-XT30方向与极性修正报告.md` | J3 方向/极性修正（place21 继承） |
@@ -51,8 +62,8 @@
 | `docs/V4.4-ICD与接口控制文档.md`、`V4.4-固件与源码基线说明.md` | 电源/接口/UART 映射/同步边界与上游 8c19ffd 基线 |
 | `docs/V4.4-检测判据与测量链台账.md`、`V4.4-首板上电检查单.md` | 判据、M31 限流验证、M17 F2 压降与上电 SOP |
 | `docs/V4.4-设计说明与评审闭环矩阵.md`、`V4.4-需求到判据追溯矩阵.md` | 需求→设计→验证闭环 |
-| `output/`、`manufacturing/V44_place22/` | 制造文件、测试点表、PDF、BOM/CPL/报告 |
-| `audit/V44_place22_*`、`audit/V44_place22_3d_j2_rot_crop.png` | 本轮 DRC/ERC/几何/文本/渲染/parity/网表证据 |
+| `output/`、`manufacturing/V44_place23/` | place23 制造文件、测试点表、PDF、BOM/CPL/报告 |
+| `audit/V44_place23_*` | 本轮 DRC/ERC/几何/文本/渲染/parity/网表/制造审计证据 |
 | `reference/firmware_upstream/` | 上游源码关键文件与 SHA256SUMS |
 
 ## 仍为 OPEN / WARN（禁止写成通过）
