@@ -2,6 +2,18 @@
 
 All notable changes to MotraHub-8PORT are documented here.
 
+## [v4.5.1] — 2026-12-31 — Manufacturing package closure (place26, PCB unchanged)
+
+### Fixed
+- **CPL regenerated from V4.5 PCB**: all 217 SMT rows now match BOM-SMT values (`R36–R43=215k`, `Y1=8MHz 12pF SMD3225-4P`); raw CPL files synchronized.
+- **Drills split**: `manufacturing/V45_place26/drill/` now contains separate `-PTH.drl` (738 holes) and `-NPTH.drl` (22 holes), each with drill map PDF and report; hole counts identical to V4.4 place22.
+- **Manufacturing note updated to V4.5/place26**: current hashes, 215 kΩ OVP, 20V_BUS U22 detour, anti-mistake silkscreen, 20 V/6 A supply requirement, finish/impedance notes, and explicit warning to use `manufacturing/V45_place26/` instead of `V44_place22/`.
+
+### Verified
+- CPL ↔ BOM-SMT: 217/217 refs, 0 missing, 0 extra, 0 value mismatches.
+- PTH 738 / NPTH 22 holes identical to V4.4 place22; file headers declare Plated/PTH and NonPlated/NPTH.
+- PCB SHA-256 unchanged: `55ba68982bc63e36f9f1497a3277fc371894534fde88670d4826f149fec07efd`; no copper/schematic changes.
+
 ## [v4.5.0] — 2026-12-31 — Evaluation ECO (place26, based on v4.4.0 place22)
 
 ### Fixed

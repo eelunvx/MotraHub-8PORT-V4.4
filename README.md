@@ -1,7 +1,7 @@
 # MotraHub-8PORT V4.5（place26）工程候选发布包
 
 日期：2026-12-31  
-状态：**V4.5 工程候选包（非首板实测放行）**；place26 为 V4.5 候选基线，V4.4 place22 为 GitHub 首版历史基线。  
+状态：**V4.5 工程候选包（v4.5.1 制造包已收口，非首板实测放行）**；place26 为 V4.5 基线，V4.4 place22 为历史首版。  
 唯一固件标准：`https://github.com/AsterTrack/AsterTrack`（当前可复现 `main` `8c19ffd`；不改源码）。  
 产品边界（方案 A）：REV_1_0+ 相机、UART SOF 同步、J3 XT30 20 V 单电源、8 口 20 V 直出、无逐口 5 V 预检、无 USB-C PD 供电。
 
@@ -11,7 +11,7 @@
 - **20V_BUS 避让 U22**：评审建议直接删除左侧竖线会使 P0–P3 断开（DRC 实测 1 个 unconnected）；V4.5 保留串联桥并在 U22 右侧做 x=20 局部绕行，20V_BUS 铜皮不再与 U22 重叠，U22 下方 B.Cu GND 恢复。
 - **丝印防呆**：J2 旁 `USB DATA ONLY / NEEDS J3 20V`；J13 旁 `SWD 3V3 / NO J3 20V`。
 - **复验**：DRC 0/0/0（含 schematic parity）、ERC 0、网表 parity 898/898、261/261；236 footprints / 1070 pads / 1881 tracks / 642 vias / 4 zones；USB_DP 62.3619 mm、USB_DM 62.3623 mm。
-- **文件**：报告 `docs/V4.5-place26-外部评审核实与ECO整改报告.md`；制造输出 `manufacturing/V45_place26/`；发布包 `output/MotraHub-8PORT-V4.5_place26_release.zip`。
+- **文件**：报告 `docs/V4.5-place26-外部评审核实与ECO整改报告.md`；制造输出 `manufacturing/V45_place26/`（CPL 已从 V4.5 PCB 重导，钻孔拆为 PTH/NPTH）；发布包 `output/MotraHub-8PORT-V4.5_place26_release.zip`。
 
 ## 上轮（V4.4 / place22）改动与结果
 
