@@ -1,0 +1,6 @@
+SCH comps 229 PCB refs 236
+missing refs in PCB: []
+extra refs in PCB (mounting holes expected): ['FID1', 'FID2', 'FID3', 'H1', 'H2', 'H3', 'H4']
+net nodes sch 898 pcb 898 only_sch 0 only_pcb 0
+same pin different net: 0
+net count sch 261 pcb 261

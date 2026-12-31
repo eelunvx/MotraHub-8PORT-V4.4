@@ -2,6 +2,25 @@
 
 All notable changes to MotraHub-8PORT are documented here.
 
+## [v4.5.0] — 2026-12-31 — Evaluation ECO (place26, based on v4.4.0 place22)
+
+### Fixed
+- **TPS26600 OVP division**: `R36–R43` changed 191 kΩ → **215 kΩ 1% 0603** (`0603WAF2153T5E`, LCSC C22954). Typical rising OVP becomes 26.78 V (min 26.33 V, max 27.56 V), above LM74800-Q1 max rising threshold 25.47 V, removing two-stage OVP inversion. `R5/R6` and `R44–R51` unchanged.
+- **20V_BUS detour around U22**: retained the series 20V_BUS bridge (deleting it left P0–P3 unpowered, confirmed by DRC), but rerouted the B.Cu 3.0 mm bridge from x=15 through x=20 between y=53.5 and 62.5 so no 20V_BUS copper overlaps U22. B.Cu GND restored under U22.
+- **Single-supply silkscreen warnings**: added `USB DATA ONLY / NEEDS J3 20V` near J2 and `SWD 3V3 / NO J3 20V` near J13.
+- **Parity cleanup**: PCB value of Y1 synchronized to schematic; FID1–FID3 marked board-only.
+
+### Verified
+- KiCad DRC (with `--schematic-parity --severity-all`): **0 violations / 0 unconnected / 0 parity issues**.
+- KiCad ERC: **0 violations**.
+- Full netlist parity: **898/898 nodes, 261/261 nets, 0 differences**.
+- Board stats: 236 footprints / 1070 pads / 1881 tracks / 642 vias / 4 zones; 160×130 mm, 1.6 mm, 4-layer JLC04161H-3313.
+- USB_DP = 62.3619 mm, USB_DM = 62.3623 mm.
+
+### Notes
+- V4.5 keeps the existing USB routing topology and all other placement. The full "right-side C-shaped 20V spine" was not adopted because the top bus is blocked from the input node by P3 signals and input protection; the local U22 detour gives the EMC/GND benefit with minimal regression risk.
+- New manufacturing outputs and updated BOM/schematic are under `manufacturing/V45_place26/`; report: `docs/V4.5-place26-外部评审核实与ECO整改报告.md`.
+
 ## [v4.4.0] — 2026-12-30 — First GitHub baseline (place22)
 
 ### Fixed

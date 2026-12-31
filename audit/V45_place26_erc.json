@@ -1,0 +1,44 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-31T20:11:31+0800",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/05ae8c1f-05d9-5991-91bd-00989f896b63",
+            "violations": []
+        },
+        {
+            "path": "/MCU_CH32V307/",
+            "uuid_path": "/05ae8c1f-05d9-5991-91bd-00989f896b63/80407cd3-35aa-541c-9f9f-96b89fcb5819",
+            "violations": []
+        },
+        {
+            "path": "/USB_HS_DATA/",
+            "uuid_path": "/05ae8c1f-05d9-5991-91bd-00989f896b63/a54063f8-50e4-5751-82e3-22a81990f3ef",
+            "violations": []
+        },
+        {
+            "path": "/PWR_INPUT_PD_MUX/",
+            "uuid_path": "/05ae8c1f-05d9-5991-91bd-00989f896b63/082218c4-7635-5f85-829f-b19deea1fe16",
+            "violations": []
+        },
+        {
+            "path": "/PORT_CH1_8/",
+            "uuid_path": "/05ae8c1f-05d9-5991-91bd-00989f896b63/0d72c277-7c14-5749-a387-f5e95b21cb2a",
+            "violations": []
+        },
+        {
+            "path": "/SYNC_IO/",
+            "uuid_path": "/05ae8c1f-05d9-5991-91bd-00989f896b63/8f7e45b5-d540-5f75-802c-52301ab8aa81",
+            "violations": []
+        }
+    ],
+    "source": "MotraHub-8PORT-V4.4.kicad_sch"
+}
